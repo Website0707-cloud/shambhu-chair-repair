@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shambhuchairrepairmumbai.co.im/sitemap.xml
