@@ -1,9 +1,8 @@
-# Enforce HTTPS + canonical www host (301 permanent redirect)
-https://shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
-http://shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
-http://www.shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
+# Cloudflare Pages _redirects (relative source paths & valid status codes only).
+# Configure HTTPS ("Always Use HTTPS") and apex-to-www 301 redirect in:
+# Cloudflare Dashboard -> Websites -> shambhuofficechairrepairmumbai.co.in -> Rules -> Redirect Rules.
 
-# Preserve clean trailing-slash normalization for location pages
+# Trailing-slash normalization for all 15 dedicated location pages
 /office-chair-repair-ulhasnagar /office-chair-repair-ulhasnagar/ 301
 /office-chair-repair-kalyan /office-chair-repair-kalyan/ 301
 /office-chair-repair-kalyan-west /office-chair-repair-kalyan-west/ 301

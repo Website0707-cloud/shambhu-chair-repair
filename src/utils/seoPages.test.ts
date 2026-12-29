@@ -137,4 +137,36 @@ describe('404 Page & Sitemap', () => {
     assert.equal(locs.length, 16, `Expected 16 URLs in sitemap.xml, got ${locs.length}`);
     assert.equal(actual.trim(), expected.trim(), 'public/sitemap.xml differs from generateSitemapXml()');
   });
+
+  it('uses valid Cloudflare Pages syntax in public/_redirects for all 15 location pages', () => {
+    const redirectsPath = path.resolve(process.cwd(), 'public/_redirects');
+    const content = fs.readFileSync(redirectsPath, 'utf-8');
+    const allowedCodes = new Set(['301', '302', '303', '307', '308']);
+    const seenSources = new Set<string>();
+
+    const activeLines = content
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith('#'));
+
+    assert.equal(activeLines.length, 15, `Expected 15 redirect rules, got ${activeLines.length}`);
+
+    for (const line of activeLines) {
+      const parts = line.split(/\s+/);
+      assert.equal(parts.length, 3, `Malformed redirect line: "${line}"`);
+      const [src, dest, code] = parts;
+
+      assert.ok(src.startsWith('/') && !src.includes('://'), `Source must be relative path: "${src}"`);
+      assert.ok(dest.startsWith('/') && !dest.includes('://'), `Destination must be relative path: "${dest}"`);
+      assert.ok(allowedCodes.has(code), `Invalid Cloudflare Pages status code "${code}" in line: "${line}"`);
+      seenSources.add(src);
+    }
+
+    for (const loc of LOCATION_PAGES) {
+      assert.ok(
+        seenSources.has(`/${loc.slug}`),
+        `Missing trailing-slash redirect for /${loc.slug}`,
+      );
+    }
+  });
 });
