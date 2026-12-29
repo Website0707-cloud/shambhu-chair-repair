@@ -35,7 +35,7 @@ export const BUSINESS = {
     'O.T. Section 2, Ramabai Ambedkar Nagar, near Vitthal Mandir, Mharal, Ulhasnagar, Maharashtra 421002',
   phoneE164: '+917249266653',
   phoneHref: 'tel:+917249266653',
-  phoneDisplay: '072492 66653',
+  phoneDisplay: '72492 66653',
   whatsappNumber: '917249266653',
   defaultWhatsappUrl:
     'https://wa.me/917249266653?text=Hi%20Shambhu%20Office%20Chair%20Repair%2C%20I%20need%20doorstep%20chair%20repair%20service.',
@@ -205,7 +205,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'location',
     question: 'Where is Shambhu Office Chair repair service located in Ulhasnagar?',
     answer:
-      'Shambhu Office Chair repair service – Ulhasnagar is located at O.T. Section 2, Ramabai Ambedkar Nagar, near Vitthal Mandir, Mharal, Ulhasnagar, Maharashtra 421002. You can visit our workshop for drop-off repairs or call 072492 66653 for 24/7 doorstep technician dispatch across Ulhasnagar and nearby cities.',
+      'Shambhu Office Chair repair service – Ulhasnagar is located at O.T. Section 2, Ramabai Ambedkar Nagar, near Vitthal Mandir, Mharal, Ulhasnagar, Maharashtra 421002. You can visit our workshop for drop-off repairs or call 72492 66653 for 24/7 doorstep technician dispatch across Ulhasnagar and nearby cities.',
   },
   {
     id: 'hours-areas',
@@ -225,6 +225,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'pricing',
     question: 'How much does office chair gas lift or wheel replacement cost?',
     answer:
-      '[Price depends on chair model — WhatsApp a photo to 072492 66653 for an instant quote]. Rates vary based on whether you need a standard nylon or heavy-duty chrome base, gas lift class, caster size, and chair quantity. Send a quick photo on WhatsApp for exact pricing before dispatch.',
+      '[Price depends on chair model — WhatsApp a photo to 72492 66653 for an instant quote]. Rates vary based on whether you need a standard nylon or heavy-duty chrome base, gas lift class, caster size, and chair quantity. Send a quick photo on WhatsApp for exact pricing before dispatch.',
   },
 ];
