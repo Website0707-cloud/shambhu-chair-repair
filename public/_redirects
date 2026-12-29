@@ -1,0 +1,21 @@
+# Enforce HTTPS + canonical www host (301 permanent redirect)
+https://shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
+http://shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
+http://www.shambhuofficechairrepairmumbai.co.in/* https://www.shambhuofficechairrepairmumbai.co.in/:splat 301!
+
+# Preserve clean trailing-slash normalization for location pages
+/office-chair-repair-ulhasnagar /office-chair-repair-ulhasnagar/ 301
+/office-chair-repair-kalyan /office-chair-repair-kalyan/ 301
+/office-chair-repair-kalyan-west /office-chair-repair-kalyan-west/ 301
+/office-chair-repair-kalyan-east /office-chair-repair-kalyan-east/ 301
+/office-chair-repair-ambarnath /office-chair-repair-ambarnath/ 301
+/office-chair-repair-badlapur /office-chair-repair-badlapur/ 301
+/office-chair-repair-dombivli /office-chair-repair-dombivli/ 301
+/office-chair-repair-thane /office-chair-repair-thane/ 301
+/office-chair-repair-vadape /office-chair-repair-vadape/ 301
+/office-chair-repair-bhiwandi /office-chair-repair-bhiwandi/ 301
+/office-chair-repair-shahad /office-chair-repair-shahad/ 301
+/office-chair-repair-titwala /office-chair-repair-titwala/ 301
+/office-chair-repair-murbad /office-chair-repair-murbad/ 301
+/office-chair-repair-mumbai /office-chair-repair-mumbai/ 301
+/office-chair-repair-navi-mumbai /office-chair-repair-navi-mumbai/ 301

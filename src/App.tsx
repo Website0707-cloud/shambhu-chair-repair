@@ -27,7 +27,7 @@ export default function App() {
         <LocationSection />
         <FaqSection />
       </main>
-      <Footer onSelectArea={setSelectedArea} />
+      <Footer />
       <MobileActionBar />
     </div>
   );

@@ -1,0 +1,15 @@
+HTTP/1.1 200 Connection established
+
+HTTP/2 200 
+date: Tue, 29 Dec 2026 08:53:40 GMT
+content-type: text/plain
+content-length: 94
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+etag: "6edbd97d246538c16872fb3e06d89caa"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GSQtvOs54BdBhDop%2F0WkOO28j2xYeTbIoFJ2kuLV46cUyBR5Sd%2Bh9lWkDV8URXQZh3HYeZrqkSfcjU%2BbFQbzrzs2DAYGPlI7F%2FN56CadMx1Y8aqSqsHylrTX32Rkn286fXDjaz4V4WcXa93R%2BUrINCidp%2BnChxM76OBpEUF27kFrAS5%2BgBeu"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a717935dcf5c827c-TPE
+alt-svc: h3=":443"; ma=86400
+

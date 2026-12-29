@@ -3,12 +3,110 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {LOCATION_PAGES} from './src/data/locations';
+import {generate404PageHtml, generateLocationPageHtml} from './src/utils/seoPages';
+
+const LOCATION_BY_SLUG = new Map(LOCATION_PAGES.map((loc) => [loc.slug, loc]));
+
+function isStaticOrInternalPath(pathname: string): boolean {
+  if (
+    pathname === '/' ||
+    pathname === '/index.html' ||
+    pathname.startsWith('/@') ||
+    pathname.startsWith('/src/') ||
+    pathname.startsWith('/node_modules/') ||
+    pathname.startsWith('/assets/') ||
+    pathname.startsWith('/api/')
+  ) {
+    return true;
+  }
+  const lastSegment = pathname.split('/').pop() || '';
+  return lastSegment.includes('.');
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Emit 15 standalone static SEO location pages and a real 404.html page,
+      // and serve accurate 200 / 301 / 404 responses during local development.
+      {
+        name: 'generate-seo-static-pages',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
+              return next();
+            }
+            const urlObj = new URL(req.url, 'http://localhost');
+            const pathname = urlObj.pathname;
+
+            if (pathname === '/404.html') {
+              const html = generate404PageHtml();
+              res.statusCode = 404;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.setHeader('X-Robots-Tag', 'noindex, follow');
+              res.end(req.method === 'HEAD' ? undefined : html);
+              return;
+            }
+
+            if (isStaticOrInternalPath(pathname)) {
+              return next();
+            }
+
+            const bareSlug = pathname.replace(/^\/+|\/+$/g, '');
+            const loc = LOCATION_BY_SLUG.get(bareSlug);
+            if (loc) {
+              if (!pathname.endsWith('/')) {
+                res.statusCode = 301;
+                res.setHeader('Location', `/${loc.slug}/`);
+                res.end();
+                return;
+              }
+              const html = generateLocationPageHtml(loc);
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.end(req.method === 'HEAD' ? undefined : html);
+              return;
+            }
+
+            const accept = req.headers.accept || '';
+            if (accept.includes('text/html') || accept.includes('*/*')) {
+              const html = generate404PageHtml();
+              res.statusCode = 404;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.setHeader('X-Robots-Tag', 'noindex, follow');
+              res.end(req.method === 'HEAD' ? undefined : html);
+              return;
+            }
+
+            next();
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          for (const loc of LOCATION_PAGES) {
+            const outDir = path.join(distDir, loc.slug);
+            fs.mkdirSync(outDir, {recursive: true});
+            fs.writeFileSync(
+              path.join(outDir, 'index.html'),
+              generateLocationPageHtml(loc),
+              'utf-8',
+            );
+          }
+          fs.writeFileSync(
+            path.join(distDir, '404.html'),
+            generate404PageHtml(),
+            'utf-8',
+          );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

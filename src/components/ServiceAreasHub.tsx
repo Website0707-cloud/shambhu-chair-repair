@@ -1,5 +1,6 @@
-import { Check, MapPin } from 'lucide-react';
+import { ArrowRight, Check, MapPin } from 'lucide-react';
 import { SERVICE_AREAS, type ServiceArea } from '../data/business';
+import { LOCATION_PAGES, getLocationPath } from '../data/locations';
 import {
   buildAreaWhatsAppUrl,
   getLocalizedServicesForArea,
@@ -65,10 +66,19 @@ function AreaSeoCard({
       </div>
 
       <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-slate-500">
-          Same-day technician dispatch for offices, warehouses &amp; homes in{' '}
-          {area}.
-        </p>
+        <div className="space-y-1">
+          <p className="text-xs text-slate-500">
+            Same-day technician dispatch for offices, warehouses &amp; homes in{' '}
+            {area}.
+          </p>
+          <a
+            href={`/office-chair-repair-${area.toLowerCase().replace(/\s+/g, '-')}/`}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-action-orange hover:text-action-orange-hover underline-offset-2 hover:underline"
+          >
+            <span>View Full {area} Service Page</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
         <a
           href={whatsappUrl}
           target="_blank"
@@ -145,6 +155,26 @@ export function ServiceAreasHub({
         ) : (
           <AreaSeoCard area={selectedArea} expanded />
         )}
+
+        <div className="mt-10 pt-8 border-t border-slate-200">
+          <p className="text-xs font-semibold tracking-wide text-slate-500 mb-3">
+            All 15 Service Area Pages
+          </p>
+          <nav aria-label="Dedicated location service pages">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {LOCATION_PAGES.map((loc) => (
+                <li key={loc.slug}>
+                  <a
+                    href={getLocationPath(loc.slug)}
+                    className="text-slate-700 hover:text-action-orange underline-offset-2 hover:underline font-medium transition-colors"
+                  >
+                    {loc.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </section>
   );

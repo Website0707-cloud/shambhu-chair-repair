@@ -1,17 +1,9 @@
 import { Clock, MapPin, Phone } from 'lucide-react';
-import {
-  BUSINESS,
-  CORE_SERVICES,
-  SERVICE_AREAS,
-  type ServiceArea,
-} from '../data/business';
+import { BUSINESS, CORE_SERVICES } from '../data/business';
+import { LOCATION_PAGES, getLocationPath } from '../data/locations';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-interface FooterProps {
-  onSelectArea: (area: ServiceArea) => void;
-}
-
-export function Footer({ onSelectArea }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-slate-navy text-slate-300 pt-14 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,26 +50,25 @@ export function Footer({ onSelectArea }: FooterProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h3 className="font-display text-sm font-semibold text-white mb-4">
-              Service Areas (8 Locations)
+              Service Areas (15 Locations)
             </h3>
-            <ul className="space-y-2 text-sm">
-              {SERVICE_AREAS.map((area) => (
-                <li key={area}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              {LOCATION_PAGES.map((loc) => (
+                <li key={loc.slug}>
                   <a
-                    href="#service-areas"
-                    onClick={() => onSelectArea(area)}
+                    href={getLocationPath(loc.slug)}
                     className="text-slate-300 hover:text-white transition-colors"
                   >
-                    Office Chair Repair in {area}
+                    {loc.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <h3 className="font-display text-sm font-semibold text-white mb-4">
               Our 11 Core Services
             </h3>
