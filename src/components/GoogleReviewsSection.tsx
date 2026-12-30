@@ -1,6 +1,6 @@
-import { ExternalLink, MessageSquareQuote, ShieldCheck, Star } from 'lucide-react';
-import { GOOGLE_REVIEWS_CONFIG } from '../data/reviewsConfig';
+import { ExternalLink, MessageSquareQuote, Star } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { GOOGLE_REVIEWS_CONFIG } from '../data/reviewsConfig';
 
 interface GoogleReviewsSectionProps {
   /** Compact mode fits inside the right column of LocationSection on the homepage. */
@@ -28,20 +28,16 @@ export function GoogleReviewsSection({ compact = false }: GoogleReviewsSectionPr
     >
       <div
         className={`flex flex-col gap-4 ${
-          compact ? '' : 'sm:flex-row sm:items-start justify-between'
+          compact ? '' : 'sm:flex-row sm:items-center justify-between'
         }`}
       >
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-            <span>Google Business Profile</span>
-          </div>
           <h3
-            className={`mt-1.5 font-display font-bold text-slate-900 tracking-tight ${
+            className={`font-display font-bold text-slate-900 tracking-tight ${
               compact ? 'text-lg' : 'text-2xl'
             }`}
           >
-            Verified Customer Reviews
+            Customer Reviews
           </h3>
 
           {verifiedSummary ? (
@@ -57,25 +53,32 @@ export function GoogleReviewsSection({ compact = false }: GoogleReviewsSectionPr
             </div>
           ) : (
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 max-w-xl">
-              We only display authentic customer feedback published directly on
-              Google. Open our Google Business Profile to read genuine reviews
-              and ratings from clients across Ulhasnagar, Kalyan, Dombivli, and
-              Thane.
+              Your feedback helps us improve our office chair repair and
+              servicing services.
             </p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a
-            href={profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-slate-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-          >
-            <Star className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
-            <span>Google Reviews</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          </a>
+          {profileUrl ? (
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-slate-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            >
+              <span>View Google Reviews</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-white text-slate-600 border border-slate-300 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-default"
+            >
+              Google Reviews Coming Soon
+            </button>
+          )}
 
           {writeReviewUrl && (
             <a
@@ -138,12 +141,7 @@ export function GoogleReviewsSection({ compact = false }: GoogleReviewsSectionPr
             </article>
           ))}
         </div>
-      ) : (
-        <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Live review embed awaits owner Google Business Profile connection.</span>
-          <span className="font-medium text-slate-700">No synthetic or placeholder reviews shown</span>
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }

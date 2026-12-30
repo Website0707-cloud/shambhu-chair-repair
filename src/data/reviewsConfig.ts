@@ -1,5 +1,3 @@
-import { BUSINESS } from './business';
-
 export interface VerifiedGoogleReview {
   id: string;
   authorName: string;
@@ -10,33 +8,29 @@ export interface VerifiedGoogleReview {
 }
 
 export interface GoogleReviewsConfig {
-  /** Direct Google Business Profile / Google Maps URL for the verified listing. */
-  profileUrl: string;
-  /** Optional direct "Write a Google Review" URL (e.g. https://g.page/r/<CODE>/review). */
+  /** Official Google Business Profile review URL (leave null until available). */
+  profileUrl: string | null;
+  /** Optional direct "Write a Google Review" URL (leave null until available). */
   writeReviewUrl: string | null;
-  /** Optional official Google / third-party embed widget iframe URL. */
+  /** Optional approved Google review embed widget iframe URL. */
   embedWidgetUrl: string | null;
-  /** Verified aggregate rating — keep null until pulled from an approved Google source. */
+  /** Verified aggregate rating — keep null until supplied from Google Business Profile. */
   verifiedSummary: {
     averageRating: number;
     totalReviews: number;
     sourceLabel: string;
   } | null;
-  /** Verified Google reviews only. Leave empty until populated from Google Business Profile. */
+  /** Verified Google reviews only. Leave empty until supplied from Google Business Profile. */
   verifiedReviews: VerifiedGoogleReview[];
 }
 
 /**
- * OWNER CONFIGURATION — GOOGLE BUSINESS PROFILE REVIEWS
- * Never add fabricated ratings or reviews here.
- * To connect live reviews:
- *   1. Paste your exact Google Business Profile shortlink into `profileUrl`.
- *   2. Optionally paste your review link into `writeReviewUrl`.
- *   3. Optionally paste an approved embed widget URL into `embedWidgetUrl`,
- *      or populate `verifiedSummary` + `verifiedReviews` from your GBP export.
+ * OWNER CONFIGURATION — GOOGLE REVIEWS
+ * When your official Google Business Profile URL is ready, paste it into `profileUrl`.
+ * Never add fabricated ratings, stars, or reviews.
  */
 export const GOOGLE_REVIEWS_CONFIG: GoogleReviewsConfig = {
-  profileUrl: BUSINESS.directionsUrl,
+  profileUrl: null,
   writeReviewUrl: null,
   embedWidgetUrl: null,
   verifiedSummary: null,
