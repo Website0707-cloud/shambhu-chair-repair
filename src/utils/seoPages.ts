@@ -546,9 +546,133 @@ export function generate404PageHtml(): string {
 `;
 }
 
+export const CORPORATE_AMC_PATH = '/corporate-amc';
+export const CORPORATE_AMC_CANONICAL = `${SITE_ORIGIN}${CORPORATE_AMC_PATH}`;
+
+const CORPORATE_AMC_TITLE = 'Corporate Office Chair Repair & AMC Services | Shambhu Chair Repair';
+const CORPORATE_AMC_DESC =
+  'Corporate office chair repair, preventive maintenance & bulk AMC services for Khemani Industrial Area, Vadape, Thane MIDC & Ulhasnagar. Call 72492 66653.';
+
+/**
+ * Injects dedicated /corporate-amc SEO metadata, structured data, and crawlable
+ * fallback HTML into the built Vite index.html template while preserving the
+ * compiled JS/CSS module tags so React mounts CorporateAmcPage interactively.
+ */
+export function generateCorporateAmcHtmlFromTemplate(templateHtml: string): string {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${SITE_ORIGIN}/#business`,
+        name: BUSINESS.name,
+        url: `${SITE_ORIGIN}/`,
+        telephone: BUSINESS.phoneE164,
+        logo: LOGO_ABS_URL,
+        image: OG_IMAGE_URL,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'O.T. Section 2, Ramabai Ambedkar Nagar, near Vitthal Mandir, Mharal',
+          addressLocality: 'Ulhasnagar',
+          addressRegion: 'Maharashtra',
+          postalCode: '421002',
+          addressCountry: 'IN',
+        },
+        areaServed: [
+          { '@type': 'Place', name: 'Khemani Industrial Area' },
+          { '@type': 'Place', name: 'Vadape Industrial Area' },
+          { '@type': 'Place', name: 'Thane MIDC' },
+          { '@type': 'City', name: 'Ulhasnagar' },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Corporate Office Chair Repair & Annual Maintenance Contracts (AMC)',
+        serviceType: 'Office Chair Repair & Preventive Maintenance AMC',
+        provider: { '@id': `${SITE_ORIGIN}/#business` },
+        url: CORPORATE_AMC_CANONICAL,
+        areaServed: [
+          { '@type': 'Place', name: 'Khemani Industrial Area' },
+          { '@type': 'Place', name: 'Vadape Industrial Area' },
+          { '@type': 'Place', name: 'Thane MIDC' },
+          { '@type': 'City', name: 'Ulhasnagar' },
+        ],
+        description:
+          'Preventive maintenance, hydraulic gas lift replacement, caster/base servicing, and bulk AMC packages for corporate offices, warehouses, and industrial facilities.',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Corporate Office Chair Repair & AMC Services',
+            item: CORPORATE_AMC_CANONICAL,
+          },
+        ],
+      },
+    ],
+  };
+
+  const staticFallback = `<div id="root">
+      <main>
+        <h1>Corporate Office Chair Repair &amp; Annual Maintenance Contracts</h1>
+        <p>Reliable Office Chair Repair, Preventive Maintenance and Bulk Servicing Solutions for Corporate Offices, Warehouses and Industrial Facilities across Khemani Industrial Area, Vadape, Thane MIDC, and Ulhasnagar.</p>
+        <p>Contact ${escapeHtml(BUSINESS.name)}: <a href="${BUSINESS.phoneHref}">${BUSINESS.phoneDisplay}</a> | <a href="${escapeHtml(BUSINESS.defaultWhatsappUrl)}">WhatsApp Business</a></p>
+        <h2>Service Locations</h2>
+        <ul>
+          <li>Office Chair Repair in Khemani Industrial Area</li>
+          <li>Office Chair Repair in Vadape</li>
+          <li>Office Chair Repair in Thane MIDC</li>
+          <li>Corporate Office Chair AMC Services in Ulhasnagar</li>
+        </ul>
+      </main>
+    </div>`;
+
+  let html = templateHtml;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(CORPORATE_AMC_TITLE)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"[\s\S]*?\/>/,
+    () => `<meta name="description" content="${escapeHtml(CORPORATE_AMC_DESC)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+    () => `<link rel="canonical" href="${CORPORATE_AMC_CANONICAL}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+    () => `<meta property="og:url" content="${CORPORATE_AMC_CANONICAL}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+    () => `<meta property="og:title" content="${escapeHtml(CORPORATE_AMC_TITLE)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?\/>/,
+    () => `<meta property="og:description" content="${escapeHtml(CORPORATE_AMC_DESC)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+    () => `<meta name="twitter:title" content="${escapeHtml(CORPORATE_AMC_TITLE)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+    () => `<meta name="twitter:description" content="${escapeHtml(CORPORATE_AMC_DESC)}" />`
+  );
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    () => `<script type="application/ld+json">\n${escapeJsonForScript(schema)}\n    </script>`
+  );
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/, () => `${staticFallback}\n    `);
+
+  return html;
+}
+
 export function generateSitemapXml(lastmod = '2026-12-29'): string {
   const entries = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0' },
+    { loc: CORPORATE_AMC_CANONICAL, priority: '0.9' },
     ...LOCATION_PAGES.map((loc, idx) => ({
       loc: getLocationCanonicalUrl(loc.slug),
       priority: idx < 8 ? '0.9' : '0.8',

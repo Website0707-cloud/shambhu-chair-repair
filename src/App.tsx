@@ -11,8 +11,17 @@ import {
 } from './components/ServiceAreasHub';
 import { ServicesSection } from './components/ServicesSection';
 
+import { CorporateAmcPage } from './pages/CorporateAmcPage';
+
 export default function App() {
   const [selectedArea, setSelectedArea] = useState<AreaFilter>('Ulhasnagar');
+
+  if (typeof window !== 'undefined') {
+    const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (normalizedPath === '/corporate-amc') {
+      return <CorporateAmcPage />;
+    }
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">

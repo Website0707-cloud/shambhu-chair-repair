@@ -38,3 +38,21 @@
   }
 }
 
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-checklist-area {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .print-checklist-area li {
+    break-inside: avoid;
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+}

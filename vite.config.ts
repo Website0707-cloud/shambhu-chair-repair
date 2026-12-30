@@ -4,7 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {LOCATION_PAGES} from './src/data/locations';
-import {generate404PageHtml, generateLocationPageHtml} from './src/utils/seoPages';
+import {
+  generate404PageHtml,
+  generateCorporateAmcHtmlFromTemplate,
+  generateLocationPageHtml,
+} from './src/utils/seoPages';
 
 const LOCATION_BY_SLUG = new Map(LOCATION_PAGES.map((loc) => [loc.slug, loc]));
 
@@ -47,6 +51,21 @@ export default defineConfig(() => {
               res.setHeader('Content-Type', 'text/html; charset=utf-8');
               res.setHeader('X-Robots-Tag', 'noindex, follow');
               res.end(req.method === 'HEAD' ? undefined : html);
+              return;
+            }
+
+            if (pathname === '/corporate-amc' || pathname === '/corporate-amc/') {
+              const indexPath = path.resolve(__dirname, 'index.html');
+              const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+              const seoHtml = generateCorporateAmcHtmlFromTemplate(rawHtml);
+              server
+                .transformIndexHtml(req.url, seoHtml)
+                .then((html) => {
+                  res.statusCode = 200;
+                  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                  res.end(req.method === 'HEAD' ? undefined : html);
+                })
+                .catch(next);
               return;
             }
 
@@ -97,6 +116,17 @@ export default defineConfig(() => {
             fs.writeFileSync(
               path.join(outDir, 'index.html'),
               generateLocationPageHtml(loc),
+              'utf-8',
+            );
+          }
+          const builtIndexPath = path.join(distDir, 'index.html');
+          if (fs.existsSync(builtIndexPath)) {
+            const builtIndexHtml = fs.readFileSync(builtIndexPath, 'utf-8');
+            const amcDir = path.join(distDir, 'corporate-amc');
+            fs.mkdirSync(amcDir, {recursive: true});
+            fs.writeFileSync(
+              path.join(amcDir, 'index.html'),
+              generateCorporateAmcHtmlFromTemplate(builtIndexHtml),
               'utf-8',
             );
           }

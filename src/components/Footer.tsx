@@ -1,20 +1,22 @@
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { BUSINESS, CORE_SERVICES } from '../data/business';
 import { LOCATION_PAGES, getLocationPath } from '../data/locations';
+import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-export function Footer() {
+interface FooterProps {
+  isSubpage?: boolean;
+}
+
+export function Footer({ isSubpage = false }: FooterProps) {
+  const anchorPrefix = isSubpage ? '/' : '';
   return (
     <footer className="bg-slate-navy text-slate-300 pt-14 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
-              <img
-                src={BUSINESS.logoUrl}
-                alt="Shambhu Office Chair repair service logo"
-                className="w-14 h-14 rounded-full object-cover shrink-0 bg-slate-800 ring-1 ring-white/20"
-              />
+              <BrandLogo size="lg" className="bg-slate-800 ring-white/20" />
               <h2 className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
                 {BUSINESS.name}
               </h2>
@@ -76,13 +78,21 @@ export function Footer() {
               {CORE_SERVICES.map((service) => (
                 <li key={service.id}>
                   <a
-                    href={`#service-${service.id}`}
+                    href={`${anchorPrefix}#service-${service.id}`}
                     className="text-slate-300 hover:text-white transition-colors leading-snug block"
                   >
                     {service.name}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/corporate-amc"
+                  className="text-orange-300 hover:text-orange-200 font-semibold transition-colors leading-snug block"
+                >
+                  Corporate &amp; Warehouse AMC →
+                </a>
+              </li>
             </ul>
           </div>
         </div>

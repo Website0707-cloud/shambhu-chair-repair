@@ -1,21 +1,24 @@
 import { Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-export function Header() {
+interface HeaderProps {
+  isSubpage?: boolean;
+}
+
+export function Header({ isSubpage = false }: HeaderProps) {
+  const anchorPrefix = isSubpage ? '/' : '';
+
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[52px] md:h-[64px] flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         <a
-          href="#top"
+          href={isSubpage ? '/' : '#top'}
           aria-label={BUSINESS.name}
           className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 rounded-md"
         >
-          <img
-            src={BUSINESS.logoUrl}
-            alt="Shambhu Office Chair repair service logo"
-            className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover shrink-0 bg-white ring-1 ring-slate-200"
-          />
+          <BrandLogo size="md" />
           <span className="font-display text-[15px] sm:text-base md:text-lg font-bold tracking-tight text-slate-900">
             <span className="sm:hidden">Shambhu</span>
             <span className="hidden sm:inline">{BUSINESS.shortName}</span>
@@ -24,28 +27,38 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
         >
           <a
-            href="#services"
+            href={`${anchorPrefix}#services`}
             className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-slate-900"
           >
             Services
           </a>
           <a
-            href="#service-areas"
+            href="/corporate-amc"
+            className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b ${
+              isSubpage
+                ? 'text-action-orange border-action-orange font-semibold'
+                : 'hover:text-slate-900 border-transparent hover:border-slate-900'
+            }`}
+          >
+            Corporate AMC
+          </a>
+          <a
+            href={`${anchorPrefix}#service-areas`}
             className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-slate-900"
           >
             Service Areas
           </a>
           <a
-            href="#location"
+            href={`${anchorPrefix}#location`}
             className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-slate-900"
           >
             Location
           </a>
           <a
-            href="#faq"
+            href={`${anchorPrefix}#faq`}
             className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-slate-900"
           >
             FAQ

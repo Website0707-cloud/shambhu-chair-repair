@@ -1,5 +1,7 @@
 import { Clock, ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { BrandLogo } from './BrandLogo';
+import { GoogleReviewsSection } from './GoogleReviewsSection';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function LocationSection() {
@@ -8,7 +10,7 @@ export function LocationSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold tracking-wide text-action-orange">
-            RankMap &amp; Workshop Address
+            Workshop Map &amp; Address
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
             Visit Our Ulhasnagar Workshop or Request Doorstep Service
@@ -35,11 +37,7 @@ export function LocationSection() {
             <article className="bg-surface-light border border-slate-200 rounded-lg p-6 flex-1 flex flex-col justify-between gap-5">
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <img
-                    src={BUSINESS.logoUrl}
-                    alt="Shambhu Office Chair repair service logo"
-                    className="w-11 h-11 rounded-full object-cover shrink-0 bg-white ring-1 ring-slate-200 mt-0.5"
-                  />
+                  <BrandLogo size="md" className="mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -100,15 +98,7 @@ export function LocationSection() {
               </div>
             </article>
 
-            <div className="bg-surface-light border border-dashed border-slate-300 rounded-lg p-6 text-center">
-              <p className="font-display text-sm font-bold text-slate-900">
-                [Verified Google Reviews Widget Placeholder]
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Connect your official Google Business Profile embed here to
-                display verified customer reviews and live ratings.
-              </p>
-            </div>
+            <GoogleReviewsSection compact />
           </div>
         </div>
       </div>

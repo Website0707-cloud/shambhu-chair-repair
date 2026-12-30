@@ -128,13 +128,14 @@ describe('404 Page & Sitemap', () => {
     }
   });
 
-  it('keeps public/sitemap.xml in sync with generateSitemapXml() and lists 16 canonical URLs', () => {
+  it('keeps public/sitemap.xml in sync with generateSitemapXml() and lists 17 canonical URLs', () => {
     const expected = generateSitemapXml('2026-12-29');
     const sitemapPath = path.resolve(process.cwd(), 'public/sitemap.xml');
     const actual = fs.readFileSync(sitemapPath, 'utf-8');
 
     const locs = actual.match(/<loc>[^<]+<\/loc>/g) || [];
-    assert.equal(locs.length, 16, `Expected 16 URLs in sitemap.xml, got ${locs.length}`);
+    assert.equal(locs.length, 17, `Expected 17 URLs in sitemap.xml, got ${locs.length}`);
+    assert.ok(actual.includes(`${SITE_ORIGIN}/corporate-amc`), 'Expected /corporate-amc in sitemap.xml');
     assert.equal(actual.trim(), expected.trim(), 'public/sitemap.xml differs from generateSitemapXml()');
   });
 

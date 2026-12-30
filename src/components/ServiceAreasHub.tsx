@@ -83,7 +83,7 @@ function AreaSeoCard({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-whatsapp-green hover:bg-whatsapp-green-hover text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp-green"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-whatsapp-green hover:bg-whatsapp-green-hover text-white text-xs sm:text-sm font-semibold text-center whitespace-normal sm:whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp-green"
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>Book Technician in {area} via WhatsApp</span>
@@ -123,7 +123,7 @@ export function ServiceAreasHub({
         <div
           role="tablist"
           aria-label="Filter repair services by area"
-          className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-6 -mx-1 px-1"
+          className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-6 max-w-full"
         >
           {tabs.map((tab) => {
             const isActive = selectedArea === tab;

@@ -1,5 +1,6 @@
 import {
   Armchair,
+  ArrowRight,
   ArrowUpDown,
   Building2,
   CircleDot,
@@ -136,7 +137,7 @@ function ServiceCard({
         </p>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-2 flex flex-wrap items-center gap-3">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -150,6 +151,15 @@ function ServiceCard({
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>Book on WhatsApp</span>
         </a>
+        {isBulkAmc && (
+          <a
+            href="/corporate-amc"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-action-orange hover:bg-action-orange-hover text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-orange"
+          >
+            <span>Explore Corporate AMC</span>
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </article>
   );
